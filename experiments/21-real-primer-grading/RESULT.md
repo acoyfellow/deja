@@ -78,3 +78,21 @@ Decision: keep 0.7. Clef's relevance score does not predict use, so tuning the f
 
 - The biggest remaining loss is relevant-but-unused notes (48% relevant, 17% used). Clef, asked about one note and the request alone, sees too little to tell them apart (best AUC 0.60). A better selector needs more context than the request, for example the session's earlier turns or the files in view, or a stronger judge on the few candidates. Test against these grades before shipping.
 - Replaced decisions still reach agents. Write-time conflict and near-duplicate checks (roadmap v0.2, write quality) target this.
+
+
+## Re-grade after two more weeks (2026-12-09)
+
+Same grader and prompt, run on every new real injection from 2026-11-23 to 2026-12-09 (307 injections, 33 sessions, $7.75). Experiment traffic is excluded. `compare.py` produces the table.
+
+| Measure | Before (to 11-22) | After (11-23 to 12-09) |
+|---|---:|---:|
+| Injections graded | 266 | 307 |
+| Notes relevant | 47% | 58% |
+| Notes used | 16% | 15% |
+| Notes misleading | 3% | 3% |
+| Injections that saved work | 12% | 10% |
+| Injections into requests that needed no memory | 39% | **21%** |
+| Saved work when memory was needed | 30/96 (31%) | 29/130 (22%) |
+| Primer median size | ~350 tokens | ~290 tokens |
+
+Reading: the self-contained-brief skip worked: injections into no-need requests fell from 39% to 21%, and relevance rose. Use did not rise. More requests now need memory, but the share of those the primer helps fell from 31% to 22%. Misleading notes are unchanged at 3%; most are decisions the user has since reversed, which only a staleness check can catch.
